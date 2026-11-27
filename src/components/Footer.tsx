@@ -12,11 +12,11 @@
  * - No invented personal details.
  */
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+
 
 const FOOTER_NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -26,14 +26,18 @@ const FOOTER_NAV_LINKS = [
 ] as const;
 
 export default function Footer() {
-  const [currentYear, setCurrentYear] = useState(2026);
+  const currentYear = new Date().getFullYear();
 
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  // useEffect(() => {
+  //   setCurrentYear(new Date().getFullYear());
+  // }, []);
 
-  const hasGithub = Boolean(siteConfig.github && siteConfig.github.trim() !== "");
-  const hasLinkedin = Boolean(siteConfig.linkedin && siteConfig.linkedin.trim() !== "");
+  const hasGithub = Boolean(
+    siteConfig.github && siteConfig.github.trim() !== "",
+  );
+  const hasLinkedin = Boolean(
+    siteConfig.linkedin && siteConfig.linkedin.trim() !== "",
+  );
 
   return (
     <footer
@@ -50,12 +54,17 @@ export default function Footer() {
               className="text-lg font-bold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
               aria-label={`${siteConfig.name}, scroll to top`}
             >
-              <span className="text-primary" aria-hidden="true">{"<"}</span>
+              <span className="text-primary" aria-hidden="true">
+                {"<"}
+              </span>
               MH
-              <span className="text-primary" aria-hidden="true">{"/>"}</span>
+              <span className="text-primary" aria-hidden="true">
+                {"/>"}
+              </span>
             </Link>
             <p className="text-xs sm:text-sm text-muted max-w-sm">
-              {siteConfig.role} specializing in React &amp; Next.js. Expanding into full-stack development with Node.js and MongoDB.
+              {siteConfig.role} building responsive web applications with React,
+              Next.js, Node.js, Express.js, and MongoDB.
             </p>
           </div>
 
@@ -115,11 +124,10 @@ export default function Footer() {
         {/* ── Bottom Copyright Notice ─────────────────────────────────── */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted/80 gap-3 text-center sm:text-left">
           <p>
-            © {currentYear} {siteConfig.name}. Designed &amp; built with Next.js, TypeScript &amp; Tailwind CSS.
+            © {currentYear} {siteConfig.name}. Designed &amp; built with
+            Next.js, TypeScript &amp; Tailwind CSS.
           </p>
-          <p className="text-muted/60">
-            Based in {siteConfig.location}
-          </p>
+          <p className="text-muted/60">Based in {siteConfig.location}</p>
         </div>
       </div>
     </footer>

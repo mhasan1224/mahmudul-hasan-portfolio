@@ -1,15 +1,14 @@
+
 "use client";
 
 /**
  * Projects — Section displaying Mahmudul Hasan's featured work and repositories.
  *
- * Requirements met:
- * - Direct mapping from lib/data.ts (projects array).
- * - Displays project title, description, technology stack tags, and links.
- * - Handles missing live links gracefully (no broken links).
- * - No invented metrics, stats, or fake client testimonials.
- * - Subtle hover effects and Framer Motion entrance respecting reduced-motion preferences.
- * - Accessible links with descriptive aria-labels and target="_blank" rel="noopener noreferrer".
+ * - Direct mapping from lib/data.ts.
+ * - Supports general, client, and server GitHub repositories.
+ * - Handles missing live links gracefully.
+ * - Accessible external links.
+ * - Respects reduced-motion preferences.
  */
 
 import { motion, useReducedMotion, type Variants } from "framer-motion";
@@ -49,10 +48,10 @@ export default function Projects() {
         <SectionHeader
           eyebrow="Featured Work"
           title="Projects I've built & crafted"
-          description="A selection of my recent codebases, personal projects, and learning experiments."
+          description="A selection of my recent full-stack projects and practical development work."
         />
 
-        {/* ── Project Cards Grid ──────────────────────────────────────── */}
+        {/* Project Cards Grid */}
         <motion.div
           initial={prefersReducedMotion ? false : "hidden"}
           whileInView="visible"
@@ -62,6 +61,9 @@ export default function Projects() {
         >
           {projects.map((project) => {
             const hasLiveUrl = Boolean(project.liveUrl);
+
+            const primaryGithubUrl =
+              project.githubUrl ?? project.clientGithubUrl ?? project.serverGithubUrl;
 
             return (
               <motion.article
@@ -77,9 +79,9 @@ export default function Projects() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {project.githubUrl && (
+                      {primaryGithubUrl && (
                         <a
-                          href={project.githubUrl}
+                          href={primaryGithubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`View ${project.title} source code on GitHub (opens in new tab)`}
@@ -114,7 +116,7 @@ export default function Projects() {
                   </p>
                 </div>
 
-                {/* Bottom row: Tech stack tags + Link status */}
+                {/* Bottom row: Tech stack tags + Repository links */}
                 <div>
                   <div className="flex flex-wrap gap-2 pt-4 border-t border-border/50">
                     {project.tags.map((tag) => (
@@ -128,22 +130,54 @@ export default function Projects() {
                   </div>
 
                   {/* Accessible action footer */}
-                  <div className="mt-5 flex items-center justify-between text-xs pt-2">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
-                    >
-                      <span>Explore Repository</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs pt-2">
+                    <div className="flex flex-wrap items-center gap-3">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Explore ${project.title} repository on GitHub`}
+                          className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                        >
+                          <span>Explore Repository</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+
+                      {project.clientGithubUrl && (
+                        <a
+                          href={project.clientGithubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Explore ${project.title} client repository on GitHub`}
+                          className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                        >
+                          <span>Client</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+
+                      {project.serverGithubUrl && (
+                        <a
+                          href={project.serverGithubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Explore ${project.title} server repository on GitHub`}
+                          className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                        >
+                          <span>Server</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
 
                     {hasLiveUrl ? (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`Visit live demo of ${project.title} (opens in new tab)`}
                         className="inline-flex items-center gap-1 font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
                       >
                         <span>Live Demo</span>
@@ -161,7 +195,7 @@ export default function Projects() {
           })}
         </motion.div>
 
-        {/* ── More Projects on GitHub Callout ─────────────────────────── */}
+        {/* More Projects on GitHub Callout */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}

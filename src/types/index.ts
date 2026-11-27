@@ -22,7 +22,9 @@ export interface Project {
   description: string;
   /** Tech stack tags shown on the card */
   tags: string[];
-  githubUrl: string;
+  githubUrl?: string;
+  clientGithubUrl?: string;
+  serverGithubUrl?: string;
   /** Optional live demo URL — omit if not deployed */
   liveUrl?: string;
 }

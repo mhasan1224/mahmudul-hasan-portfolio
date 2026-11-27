@@ -15,18 +15,25 @@ import type { SiteConfig, SkillGroup, Project, SocialLink } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "Mahmudul Hasan",
-  role: "Frontend Developer",
+  role: "JUNIOR FULL STACK DEVELOPER",
   location: "Gazipur, Bangladesh",
   email: "mhassan.merit@gmail.com",
   github: "https://github.com/mhasan1224",
   linkedin: "https://linkedin.com/in/mahmudul-hasan-oasel",
-  resumePath: "/documents/Mahmudul-Hasan-CV.pdf",
+  resumePath: "/documents/Mahmudul-Hasan-Resume.pdf",
   bio: [
-    "I'm a junior frontend developer based in Gazipur, Bangladesh, passionate about building clean, accessible, and performant web experiences.",
-    "I work with React and Next.js to craft modern UIs, and I'm actively expanding my skills into backend development with Node.js, Express.js, and MongoDB.",
-    "I enjoy learning in public, contributing to open source, and turning ideas into real, working products.",
+    "I'm a Junior Full Stack Developer based in Gazipur, Bangladesh, focused on building responsive, user-friendly, and functional web applications.",
+
+    "I work with React, Next.js, TypeScript, and Tailwind CSS for frontend development, and use Node.js, Express.js, and MongoDB to build backend services and REST APIs.",
+
+    "I enjoy solving real-world problems, learning new technologies, and building practical applications while continuously improving my development skills.",
   ],
-  currentlyLearning: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
+    currentlyLearning: [
+    "Advanced Next.js",
+    "Backend Development",
+    "REST API Design",
+    "Database Management",
+  ],
 };
 
 // ─── Social Links ─────────────────────────────────────────────────────────────
@@ -51,9 +58,10 @@ export const socialLinks: SocialLink[] = [
 
 // ─── Skills ───────────────────────────────────────────────────────────────────
 
+
 export const skillGroups: SkillGroup[] = [
   {
-    label: "Frontend",
+    label: "Frontend Development",
     skills: [
       { name: "HTML5" },
       { name: "CSS3" },
@@ -65,12 +73,18 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    label: "Currently Learning",
+    label: "Backend Development",
     skills: [
       { name: "Node.js" },
       { name: "Express.js" },
-      { name: "MongoDB" },
       { name: "REST APIs" },
+    ],
+  },
+  {
+    label: "Database",
+    skills: [
+      { name: "MongoDB" },
+      { name: "Mongoose" },
     ],
   },
   {
@@ -78,12 +92,14 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Git & GitHub" },
       { name: "VS Code" },
-      { name: "Figma (basics)" },
+      { name: "Postman" },
+      { name: "Figma (Basics)" },
       { name: "npm / pnpm" },
       { name: "Vercel" },
     ],
   },
 ];
+
 
 // ─── Projects ─────────────────────────────────────────────────────────────────
 //
@@ -103,19 +119,38 @@ export const projects: Project[] = [
     liveUrl: "https://mahmudul-hasan-portfolio-one.vercel.app/",
   },
   {
-    title: "Bazardor — বাজার দর",
+    title: "GearUp — Equipment Rental Platform",
     description:
-      "A Bangla market price web application that allows users to explore product prices by category, view product details, and access their accounts using Google and GitHub authentication.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Better Auth"],
-    githubUrl: "https://github.com/mhasan1224/bazardor",
-    liveUrl: "https://bazardor-flame.vercel.app/",
+      "A full-stack equipment rental platform where customers can browse and rent equipment, owners can manage listings, and administrators can oversee platform activities. Includes role-based authentication, rental booking, Stripe payment integration, and RESTful APIs.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "Better Auth",
+      "Stripe",
+    ],
+    liveUrl: "https://gearup-client-iota.vercel.app/",
+    clientGithubUrl: "https://github.com/mhasan1224/gearup-client",
+    serverGithubUrl: "https://github.com/mhasan1224/gearup-server",
   },
   {
-    title: "FitLog — Workout Planner",
+    title: "Kindora — Community Event Management",
     description:
-      "A workout planning application where users can browse workouts, view exercise details, create daily workout plans, save workouts for later, and manage their plans.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "React Context", "Local Storage"],
-    githubUrl: "https://github.com/mhasan1224/fit-log",
-    liveUrl: "https://fit-log-amber-eight.vercel.app/",
+      "A full-stack community event management application that allows users to discover, create, join, and manage events. Built with Next.js, Node.js, Express.js, MongoDB, and RESTful APIs.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "Better Auth",
+    ],
+    liveUrl: "https://kindora-frontend-five.vercel.app/",
+    clientGithubUrl: "https://github.com/mhasan1224/kindora-client",
+    serverGithubUrl: "https://github.com/mhasan1224/kindora-server",
   },
 ];
