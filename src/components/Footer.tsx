@@ -1,22 +1,23 @@
+
 "use client";
 
 /**
  * Footer — Responsive, accessible footer for Mahmudul Hasan's portfolio.
  *
- * Requirements met:
- * - Clean design consistent with the deep navy and emerald theme.
- * - Dynamic current year, developer name, and role tagline from lib/data.ts.
- * - Verified GitHub and LinkedIn links from data source.
- * - Functional back-to-top anchor link to #hero.
- * - Accessible markup and semantic role="contentinfo".
- * - No invented personal details.
+ * Features:
+ * - Deep navy and emerald design.
+ * - Dynamic developer name, role, and current year.
+ * - GitHub and LinkedIn links from lib/data.ts.
+ * - Functional back-to-top navigation.
+ * - Accessible semantic markup.
+ * - Hydration-safe current year with deferred client-side update.
  */
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { siteConfig } from "@/lib/data";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
-
 
 const FOOTER_NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -26,32 +27,32 @@ const FOOTER_NAV_LINKS = [
 ] as const;
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2026);
 
-  // useEffect(() => {
-  //   setCurrentYear(new Date().getFullYear());
-  // }, []);
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setCurrentYear(new Date().getFullYear());
+    }, 0);
 
-  const hasGithub = Boolean(
-    siteConfig.github && siteConfig.github.trim() !== "",
-  );
-  const hasLinkedin = Boolean(
-    siteConfig.linkedin && siteConfig.linkedin.trim() !== "",
-  );
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  const hasGithub = Boolean(siteConfig.github?.trim());
+  const hasLinkedin = Boolean(siteConfig.linkedin?.trim());
 
   return (
     <footer
       role="contentinfo"
       aria-label="Site footer"
-      className="border-t border-border bg-surface/70 py-12 px-6"
+      className="border-t border-border bg-surface/70 px-6 py-12"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-border/50">
-          {/* ── Brand & Tagline ───────────────────────────────────────── */}
-          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-2">
+        <div className="flex flex-col items-center justify-between gap-8 border-b border-border/50 pb-8 md:flex-row">
+          {/* Brand and Tagline */}
+          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
             <Link
               href="#hero"
-              className="text-lg font-bold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+              className="rounded text-lg font-bold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               aria-label={`${siteConfig.name}, scroll to top`}
             >
               <span className="text-primary" aria-hidden="true">
@@ -62,20 +63,21 @@ export default function Footer() {
                 {"/>"}
               </span>
             </Link>
-            <p className="text-xs sm:text-sm text-muted max-w-sm">
-              {siteConfig.role} building responsive web applications with React,
-              Next.js, Node.js, Express.js, and MongoDB.
+
+            <p className="max-w-sm text-xs text-muted sm:text-sm">
+              {siteConfig.role} building responsive web applications with
+              React, Next.js, Node.js, Express.js, and MongoDB.
             </p>
           </div>
 
-          {/* ── Quick Section Links ───────────────────────────────────── */}
+          {/* Quick Navigation Links */}
           <nav aria-label="Footer navigation">
             <ul className="flex flex-wrap justify-center gap-6 text-sm font-medium text-muted">
               {FOOTER_NAV_LINKS.map(({ label, href }) => (
                 <li key={label}>
                   <a
                     href={href}
-                    className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                    className="rounded transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     {label}
                   </a>
@@ -84,7 +86,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* ── Socials & Back-to-Top ─────────────────────────────────── */}
+          {/* Social Links and Back to Top */}
           <div className="flex items-center gap-3">
             {hasGithub && (
               <a
@@ -92,7 +94,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile (opens in new tab)"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition-all duration-200 hover:border-primary hover:text-primary hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition-all duration-200 hover:scale-105 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <GitHubIcon size={16} aria-hidden="true" />
               </a>
@@ -104,7 +106,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile (opens in new tab)"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition-all duration-200 hover:border-primary hover:text-primary hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition-all duration-200 hover:scale-105 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <LinkedInIcon size={16} aria-hidden="true" />
               </a>
@@ -121,13 +123,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* ── Bottom Copyright Notice ─────────────────────────────────── */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted/80 gap-3 text-center sm:text-left">
+        {/* Copyright Notice */}
+        <div className="flex flex-col items-center justify-between gap-3 pt-6 text-center text-xs text-muted/80 sm:flex-row sm:text-left">
           <p>
             © {currentYear} {siteConfig.name}. Designed &amp; built with
             Next.js, TypeScript &amp; Tailwind CSS.
           </p>
-          <p className="text-muted/60">Based in {siteConfig.location}</p>
+
+          <p className="text-muted/60">
+            Based in {siteConfig.location}
+          </p>
         </div>
       </div>
     </footer>
