@@ -116,7 +116,7 @@ export default function Navbar() {
 
         {/* Desktop resume CTA */}
         <a
-          href="/documents/Mahmudul-Hasan-CV.pdf"
+          href="/documents/Mahmudul-Hasan-Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="hidden md:inline-flex items-center gap-2 rounded-full border border-primary
@@ -176,7 +176,7 @@ export default function Navbar() {
 
               <li className="mt-3 border-t border-border pt-4">
                 <a
-                  href="/documents/Mahmudul-Hasan-CV.pdf"
+                  href="/documents/Mahmudul-Hasan-Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={closeMenu}

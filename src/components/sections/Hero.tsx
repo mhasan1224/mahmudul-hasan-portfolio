@@ -33,7 +33,11 @@ const CONTAINER: Variants = {
 /** Each child: fades up 20 px over 0.55 s */
 const ITEM: Variants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: "easeOut" },
+  },
 };
 
 // ── Component ───────────────────────────────────────────────────────────────
@@ -48,8 +52,8 @@ export default function Hero() {
    */
   const containerProps = {
     variants: CONTAINER,
-    initial:  prefersReducedMotion ? (false as const) : "hidden",
-    animate:  "visible",
+    initial: prefersReducedMotion ? (false as const) : "hidden",
+    animate: "visible",
   };
 
   const itemProps = { variants: ITEM };
@@ -61,7 +65,10 @@ export default function Hero() {
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-20"
     >
       {/* Decorative background glow — pure CSS, no image dependency */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
         <div className="h-[520px] w-[520px] rounded-full bg-primary opacity-[0.06] blur-[130px]" />
       </div>
 
@@ -70,11 +77,12 @@ export default function Hero() {
         className="relative z-10 mx-auto max-w-4xl text-center"
         {...containerProps}
       >
-
         {/* Availability badge */}
         <motion.div {...itemProps} className="mb-8 flex justify-center">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-border
-                           bg-surface px-4 py-2 text-sm font-medium text-muted">
+          <span
+            className="inline-flex items-center gap-2.5 rounded-full border border-border
+                           bg-surface px-4 py-2 text-sm font-medium text-muted"
+          >
             <span
               className="h-2 w-2 animate-pulse rounded-full bg-primary"
               aria-hidden="true"
@@ -90,8 +98,7 @@ export default function Hero() {
           className="mb-5 text-4xl font-extrabold tracking-tight text-foreground
                      sm:text-6xl lg:text-7xl"
         >
-          Hi, I&apos;m{" "}
-          <span className="text-primary">Mahmudul Hasan</span>
+          Hi, I&apos;m <span className="text-primary">Mahmudul Hasan</span>
         </motion.h1>
 
         {/* Role line */}
@@ -100,12 +107,17 @@ export default function Hero() {
           className="mb-3 text-lg font-semibold text-muted sm:text-xl"
         >
           Frontend Developer{" "}
-          <span className="mx-1 text-border" aria-hidden="true">|</span>{" "}
+          <span className="mx-1 text-border" aria-hidden="true">
+            |
+          </span>{" "}
           React &amp; Next.js
         </motion.p>
 
         {/* Currently learning */}
-        <motion.p {...itemProps} className="mb-8 text-sm text-muted sm:text-base">
+        <motion.p
+          {...itemProps}
+          className="mb-8 text-sm text-muted sm:text-base"
+        >
           Currently learning{" "}
           {siteConfig.currentlyLearning.map((tech, i, arr) => (
             <span key={tech}>
@@ -143,8 +155,8 @@ export default function Hero() {
 
           {/* Secondary — resume PDF download */}
           <a
-            href="/documents/Mahmudul-Hasan-CV.pdf"
-            download="Mahmudul-Hasan-CV.pdf"
+            href="/documents/Mahmudul-Hasan-Resume.pdf"
+            download="Mahmudul-Hasan-Resume.pdf"
             className="inline-flex items-center gap-2 rounded-full border border-border
                        bg-surface px-7 py-3 text-sm font-semibold text-foreground
                        transition-all duration-200 hover:border-primary hover:text-primary hover:scale-105
@@ -192,7 +204,7 @@ export default function Hero() {
         href="#about"
         aria-label="Scroll down to About section"
         initial={prefersReducedMotion ? false : { opacity: 0 }}
-        animate={prefersReducedMotion ? {}   : { opacity: 1 }}
+        animate={prefersReducedMotion ? {} : { opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted
                    transition-colors hover:text-primary
